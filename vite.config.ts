@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
+  base: '/tanstack-form-vs-react-hook-form/',
   plugins: [react(), tailwindcss()],
   server: {
     host: true,

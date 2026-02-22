@@ -21,7 +21,7 @@ import {
   SubmissionErrorFormRHF, 
   SubmissionErrorFormTanStack 
 } from './components/forms/SubmissionErrorForm';
-import { getJournalEntries, subscribeToJournal, clearJournalEntries } from './hooks/useJournal';
+import { getJournalEntries, subscribeToJournal, clearJournalEntries, initializeJournal } from './hooks/useJournal';
 import type { JournalEntry } from './types/journal';
 import type { AnalysisContent } from './types/journal';
 
@@ -771,7 +771,10 @@ export function SubmissionErrorFormTanStack() {
 }`;
 
 export default function App() {
-  const [entries, setEntries] = useState<JournalEntry[]>(getJournalEntries());
+  const [entries, setEntries] = useState<JournalEntry[]>(() => {
+    initializeJournal();
+    return getJournalEntries();
+  });
 
   useEffect(() => {
     return subscribeToJournal(() => {
